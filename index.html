@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Document ondertekenen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Open+Sans:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#223D4E;--mint:#AED8C6;--zacht:#CDEFE0;--honing:#FFE6B0;--bg:#EEF6F2;--ink:#223D4E;--lijn:rgba(34,61,78,.4)}
 *{box-sizing:border-box;min-width:0}
@@ -14,8 +14,10 @@ body{margin:0;background:var(--bg) radial-gradient(rgba(34,61,78,.13) 1.2px,tran
 h1,h2,button,.drop strong{font-family:Poppins,Arial,sans-serif;font-weight:600}
 header{background:var(--navy);color:#fff;padding:36px 20px 40px;text-align:center}
 header h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.15}
-header p{margin:6px 0 0;font-family:Caveat,cursive;font-weight:600;font-size:28px;color:var(--honing);transform:rotate(-2deg)}
-main{max-width:980px;margin:0 auto;padding:32px 16px 120px}
+footer{background:var(--navy);color:rgba(255,255,255,.78);text-align:center;padding:22px 16px;font-size:15px}
+footer a{color:#fff;font-weight:600}
+body{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:980px;margin:0 auto;padding:32px 16px 60px}
 button{font-size:16px;border:1px solid var(--navy);border-radius:10px;padding:12px 20px;min-height:48px;cursor:pointer;background:var(--navy);color:#fff}
 button.licht{background:#fff;color:var(--navy)}
 button.warm{background:var(--honing);color:var(--navy)}
@@ -75,7 +77,6 @@ input[type=text]{font:inherit;font-size:16px;width:100%;padding:12px;border:1px 
 <body>
 <header>
   <h1>Document ondertekenen</h1>
-  <p>zonder printen en scannen</p>
 </header>
 <main>
   <section id="start" class="venster">
@@ -118,6 +119,7 @@ input[type=text]{font:inherit;font-size:16px;width:100%;padding:12px;border:1px 
     <div id="paginas"></div>
   </section>
 </main>
+<footer>Gemaakt door Puck Pelders · <a href="https://puckpelders.nl" target="_blank" rel="noopener">puckpelders.nl</a></footer>
 
 <dialog id="dlg">
   <div class="vbalk"><i></i><i></i><i></i><span>handtekening</span></div>
