@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Document ondertekenen</title>
+<style>
+:root{--groen:#0B3B3B;--blauw:#189B8B;--turq:#1DB8AB;--mint:#DDEDEA;--ink:#222;--bg:#f4f8f7;--rand:#c9dcd8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Calibri,Carlito,"Segoe UI",Arial,sans-serif}
+header{background:#fff;border-bottom:3px solid var(--turq);padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header img{height:34px;width:auto}
+header h1{margin:0;font-size:22px;color:var(--groen);font-weight:700}
+main{max-width:980px;margin:0 auto;padding:20px 16px 120px}
+button,.knop{font:inherit;font-size:17px;border:0;border-radius:8px;padding:12px 20px;min-height:48px;cursor:pointer;background:var(--groen);color:#fff}
+button.licht{background:#fff;color:var(--groen);border:2px solid var(--groen)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,.drop:focus-within{outline:3px solid var(--turq);outline-offset:2px}
+.drop{display:block;background:#fff;border:2px dashed var(--blauw);border-radius:12px;padding:48px 20px;text-align:center;cursor:pointer}
+.drop.over{background:var(--mint)}
+.drop strong{display:block;font-size:24px;color:var(--groen);margin-bottom:6px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.stappen{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.stappen li{background:#fff;border-radius:10px;padding:14px 16px}
+.stappen b{color:var(--blauw);margin-right:6px}
+.veilig{margin-top:18px;color:#4b5d5b;font-size:15px}
+.balk{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.balk .tip{flex:1 1 220px;color:var(--groen);font-size:15px}
+.pagina{position:relative;margin:0 auto 18px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.15);touch-action:pan-y}
+.pagina canvas{display:block;width:100%;height:auto}
+.pagina.plaatsen{cursor:crosshair;outline:3px solid var(--turq)}
+.item{position:absolute;border:1.5px dashed var(--blauw);touch-action:none;cursor:move;user-select:none}
+.item img{width:100%;height:100%;display:block;pointer-events:none}
+.item .txt{white-space:nowrap;color:#000;line-height:1;pointer-events:none;font-family:Helvetica,Arial,sans-serif}
+.item .weg,.item .maat{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--groen);color:#fff;font-size:18px;line-height:30px;text-align:center;padding:0;min-height:0}
+.item .weg{top:-15px;right:-15px;background:#E50057}
+.item .maat{bottom:-15px;right:-15px;cursor:nwse-resize;touch-action:none}
+.dicht{display:none!important}
+dialog{border:0;border-radius:14px;padding:20px;width:min(560px,94vw)}
+dialog::backdrop{background:rgba(11,59,59,.55)}
+dialog h2{margin:0 0 10px;color:var(--groen);font-size:22px}
+#vlak{width:100%;height:200px;background:#fff;border:2px solid var(--rand);border-radius:8px;touch-action:none;display:block}
+.rij{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;justify-content:flex-end}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{padding:8px 14px;min-height:40px}
+input[type=text]{font:inherit;font-size:17px;width:100%;padding:12px;border:2px solid var(--rand);border-radius:8px}
+#getypt{font-family:"Segoe Script","Bradley Hand","Brush Script MT",cursive;font-size:40px;min-height:70px;color:#000;padding:8px 4px;overflow:hidden;white-space:nowrap}
+.melding{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--groen);color:#fff;padding:12px 18px;border-radius:10px;z-index:50;max-width:92vw}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Gespreksvoering Sociaal Domein">
+  <h1>Document ondertekenen</h1>
+</header>
+<main>
+  <section id="start">
+    <label class="drop" id="drop">
+      <strong>Kies je PDF</strong>
+      Klik hier of sleep het bestand in dit vak
+      <input type="file" id="bestand" accept="application/pdf,.pdf">
+    </label>
+    <ol class="stappen">
+      <li><b>1</b>Kies de PDF die je wilt tekenen</li>
+      <li><b>2</b>Zet je handtekening met je muis of vinger, en tik waar hij moet komen</li>
+      <li><b>3</b>Klik op Opslaan: je krijgt de getekende PDF terug</li>
+    </ol>
+    <p class="veilig">Je document blijft op je eigen computer. Er wordt niets verstuurd of bewaard.</p>
+  </section>
+
+  <section id="werk" class="dicht">
+    <div class="balk">
+      <button id="bTeken">Handtekening</button>
+      <button id="bDatum" class="licht">Datum</button>
+      <button id="bTekst" class="licht">Tekst</button>
+      <button id="bOpslaan">Opslaan als PDF</button>
+      <button id="bNieuw" class="licht">Ander document</button>
+      <span class="tip" id="tip">Klik op Handtekening om te beginnen.</span>
+    </div>
+    <div id="paginas"></div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <h2>Je handtekening</h2>
+  <div class="tabs">
+    <button id="tTeken">Tekenen</button>
+    <button id="tTyp" class="licht">Typen</button>
+  </div>
+  <div id="paneelTeken">
+    <canvas id="vlak"></canvas>
+    <div class="rij" style="justify-content:flex-start;margin-top:8px"><button id="bWis" class="licht">Opnieuw</button></div>
+  </div>
+  <div id="paneelTyp" class="dicht">
+    <input type="text" id="naam" placeholder="Typ je naam" autocomplete="name">
+    <div id="getypt"></div>
+  </div>
+  <div class="rij">
+    <button id="bAnnuleer" class="licht">Annuleren</button>
+    <button id="bGebruik">Gebruiken</button>
+  </div>
+</dialog>
+
+<dialog id="dlgTekst">
+  <h2>Tekst toevoegen</h2>
+  <input type="text" id="tekstIn" placeholder="Bijvoorbeeld je naam of plaats">
+  <div class="rij">
+    <button id="bTekstAnnuleer" class="licht">Annuleren</button>
+    <button id="bTekstOk">Toevoegen</button>
+  </div>
+</dialog>
+
+<div id="melding" class="melding dicht" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+let bron = null, naamBestand = 'document', items = [], wacht = null, handtekening = null;
+// item: {pagina, x, y, b, h (fracties van de pagina), soort:'img'|'txt', data, el}
+
+function meld(t){ const m=$('melding'); m.textContent=t; m.classList.remove('dicht'); clearTimeout(meld.t); meld.t=setTimeout(()=>m.classList.add('dicht'),4000); }
+function tip(t){ $('tip').textContent=t; }
+
+/* ---------- PDF openen ---------- */
+async function open(file){
+  if(!file) return;
+  if(file.type!=='application/pdf' && !/\.pdf$/i.test(file.name)){ meld('Dit is geen PDF. Kies een PDF-bestand.'); return; }
+  bron = new Uint8Array(await file.arrayBuffer());
+  naamBestand = file.name.replace(/\.pdf$/i,'');
+  items=[]; $('paginas').innerHTML='';
+  $('start').classList.add('dicht'); $('werk').classList.remove('dicht');
+  tip('Bezig met openen...');
+  try{
+    const doc = await pdfjsLib.getDocument({data: bron.slice()}).promise;
+    const breedte = Math.min($('werk').clientWidth, 900);
+    for(let n=1;n<=doc.numPages;n++){
+      const p = await doc.getPage(n);
+      const v1 = p.getViewport({scale:1});
+      const schaal = breedte / v1.width * (window.devicePixelRatio||1);
+      const v = p.getViewport({scale:schaal});
+      const c = document.createElement('canvas'); c.width=v.width; c.height=v.height;
+      const div = document.createElement('div'); div.className='pagina'; div.dataset.n=n-1;
+      div.style.maxWidth = breedte+'px';
+      div.appendChild(c); $('paginas').appendChild(div);
+      div.addEventListener('click', e=>plaats(e, div));
+      await p.render({canvasContext:c.getContext('2d'), viewport:v}).promise;
+    }
+    tip('Klik op Handtekening om te beginnen.');
+  }catch(err){
+    console.error(err); meld('Deze PDF kon niet worden geopend. Is hij beveiligd met een wachtwoord?');
+    nieuw();
+  }
+}
+$('bestand').addEventListener('change', e=>open(e.target.files[0]));
+const drop=$('drop');
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop', e=>open(e.dataTransfer.files[0]));
+
+function nieuw(){ bron=null; items=[]; $('paginas').innerHTML=''; $('bestand').value=''; $('werk').classList.add('dicht'); $('start').classList.remove('dicht'); }
+$('bNieuw').addEventListener('click', nieuw);
+
+/* ---------- Plaatsen op de pagina ---------- */
+function klaarOmTePlaatsen(item){
+  wacht=item;
+  document.querySelectorAll('.pagina').forEach(p=>p.classList.add('plaatsen'));
+  tip('Tik of klik nu op de plek in het document waar het moet komen.');
+}
+function plaats(e, div){
+  if(!wacht || e.target.closest('.item')) return;
+  const r=div.getBoundingClientRect();
+  const it={...wacht, pagina:+div.dataset.n};
+  const bPx = it.soort==='img' ? Math.min(r.width*0.3, 220) : null;
+  if(it.soort==='img'){ it.b=bPx/r.width; it.h=(bPx/it.ratio)/r.height; }
+  else { it.grootte=0.018; } // tekstgrootte als fractie van paginabreedte
+  it.x=(e.clientX-r.left)/r.width - (it.soort==='img'? it.b/2 : 0);
+  it.y=(e.clientY-r.top)/r.height - (it.soort==='img'? it.h/2 : 0.01);
+  it.x=Math.max(0,Math.min(it.x,0.98)); it.y=Math.max(0,Math.min(it.y,0.98));
+  wacht=null;
+  document.querySelectorAll('.pagina').forEach(p=>p.classList.remove('plaatsen'));
+  items.push(it); teken(it, div);
+  tip('Sleep om te verplaatsen, het rondje rechtsonder maakt groter of kleiner. Klaar? Klik op Opslaan.');
+}
+function teken(it, div){
+  const el=document.createElement('div'); el.className='item'; it.el=el;
+  if(it.soort==='img'){ const im=new Image(); im.src=it.data; im.alt='Handtekening'; el.appendChild(im); }
+  else { const s=document.createElement('span'); s.className='txt'; s.textContent=it.data; el.appendChild(s); }
+  const weg=document.createElement('button'); weg.className='weg'; weg.textContent='×'; weg.setAttribute('aria-label','Verwijderen');
+  const maat=document.createElement('button'); maat.className='maat'; maat.textContent='⤡'; maat.setAttribute('aria-label','Groter of kleiner');
+  el.append(weg, maat); div.appendChild(el); zet(it);
+  weg.addEventListener('click', e=>{ e.stopPropagation(); el.remove(); items=items.filter(x=>x!==it); });
+  sleep(el, div, it, false); sleep(maat, div, it, true);
+}
+function zet(it){
+  const s=it.el.style;
+  s.left=it.x*100+'%'; s.top=it.y*100+'%';
+  if(it.soort==='img'){ s.width=it.b*100+'%'; s.height=it.h*100+'%'; }
+  else { const w=it.el.parentElement.clientWidth; it.el.firstChild.style.fontSize=(it.grootte*w)+'px'; s.padding='2px'; }
+}
+function sleep(handvat, div, it, schalen){
+  handvat.addEventListener('pointerdown', e=>{
+    if(e.target.classList.contains('weg')) return;
+    if(!schalen && e.target.classList.contains('maat')) return;
+    e.preventDefault(); e.stopPropagation(); handvat.setPointerCapture(e.pointerId);
+    const r=div.getBoundingClientRect(), sx=e.clientX, sy=e.clientY, start={...it};
+    const beweeg=ev=>{
+      const dx=(ev.clientX-sx)/r.width, dy=(ev.clientY-sy)/r.height;
+      if(schalen){
+        if(it.soort==='img'){ const b=Math.max(0.04, start.b+dx); it.b=b; it.h=b*r.width/it.ratio/r.height; }
+        else it.grootte=Math.max(0.008, start.grootte*(1+dx*4));
+      } else { it.x=Math.max(0,Math.min(start.x+dx,0.99)); it.y=Math.max(0,Math.min(start.y+dy,0.99)); }
+      zet(it);
+    };
+    const stop=()=>{ handvat.removeEventListener('pointermove',beweeg); handvat.removeEventListener('pointerup',stop); handvat.removeEventListener('pointercancel',stop); };
+    handvat.addEventListener('pointermove',beweeg); handvat.addEventListener('pointerup',stop); handvat.addEventListener('pointercancel',stop);
+  });
+  handvat.addEventListener('click', e=>e.stopPropagation());
+}
+window.addEventListener('resize', ()=>items.forEach(zet));
+
+/* ---------- Handtekening tekenen of typen ---------- */
+const vlak=$('vlak'), ctx=vlak.getContext('2d'); let getekend=false, modus='teken';
+function maakVlak(){
+  const d=window.devicePixelRatio||1; vlak.width=vlak.clientWidth*d; vlak.height=vlak.clientHeight*d;
+  ctx.setTransform(d,0,0,d,0,0); ctx.lineWidth=2.6; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#0a1f5c';
+  getekend=false;
+}
+let vorig=null;
+vlak.addEventListener('pointerdown',e=>{ vlak.setPointerCapture(e.pointerId); const r=vlak.getBoundingClientRect(); vorig=[e.clientX-r.left,e.clientY-r.top]; ctx.beginPath(); ctx.arc(vorig[0],vorig[1],1.2,0,7); ctx.fillStyle=ctx.strokeStyle; ctx.fill(); getekend=true; });
+vlak.addEventListener('pointermove',e=>{ if(!vorig) return; const r=vlak.getBoundingClientRect(); const p=[e.clientX-r.left,e.clientY-r.top]; ctx.beginPath(); ctx.moveTo(...vorig); ctx.lineTo(...p); ctx.stroke(); vorig=p; });
+['pointerup','pointercancel','pointerleave'].forEach(t=>vlak.addEventListener(t,()=>vorig=null));
+$('bWis').addEventListener('click', maakVlak);
+
+function kiesModus(m){
+  modus=m;
+  $('paneelTeken').classList.toggle('dicht', m!=='teken'); $('paneelTyp').classList.toggle('dicht', m!=='typ');
+  $('tTeken').classList.toggle('licht', m!=='teken'); $('tTyp').classList.toggle('licht', m!=='typ');
+  if(m==='teken') maakVlak(); else $('naam').focus();
+}
+$('tTeken').addEventListener('click',()=>kiesModus('teken'));
+$('tTyp').addEventListener('click',()=>kiesModus('typ'));
+$('naam').addEventListener('input',()=>{ $('getypt').textContent=$('naam').value; });
+
+$('bTeken').addEventListener('click',()=>{
+  if(handtekening){ klaarOmTePlaatsen({soort:'img', data:handtekening.data, ratio:handtekening.ratio}); return; }
+  $('dlg').showModal(); kiesModus('teken');
+});
+$('bTeken').addEventListener('contextmenu',e=>{ e.preventDefault(); handtekening=null; $('dlg').showModal(); kiesModus('teken'); });
+$('bAnnuleer').addEventListener('click',()=>$('dlg').close());
+
+function bijsnijden(src){
+  // snijdt lege ruimte rond de handtekening weg
+  const w=src.width,h=src.height,d=src.getContext('2d').getImageData(0,0,w,h).data;
+  let x0=w,y0=h,x1=0,y1=0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++) if(d[(y*w+x)*4+3]>10){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+  if(x1<=x0||y1<=y0) return null;
+  const m=6; x0=Math.max(0,x0-m); y0=Math.max(0,y0-m); x1=Math.min(w,x1+m); y1=Math.min(h,y1+m);
+  const c=document.createElement('canvas'); c.width=x1-x0; c.height=y1-y0;
+  c.getContext('2d').drawImage(src,x0,y0,c.width,c.height,0,0,c.width,c.height);
+  return {data:c.toDataURL('image/png'), ratio:c.width/c.height};
+}
+$('bGebruik').addEventListener('click',()=>{
+  let res=null;
+  if(modus==='teken'){ if(!getekend){ meld('Zet eerst je handtekening in het vak.'); return; } res=bijsnijden(vlak); }
+  else {
+    const t=$('naam').value.trim(); if(!t){ meld('Typ eerst je naam.'); return; }
+    const c=document.createElement('canvas'); c.width=1400; c.height=260; const g=c.getContext('2d');
+    g.font='130px "Segoe Script","Bradley Hand","Brush Script MT",cursive'; g.fillStyle='#0a1f5c'; g.textBaseline='middle'; g.fillText(t,20,135);
+    res=bijsnijden(c);
+  }
+  if(!res){ meld('Er staat nog niets in het vak.'); return; }
+  handtekening=res; $('dlg').close();
+  $('bTeken').textContent='Handtekening plaatsen';
+  klaarOmTePlaatsen({soort:'img', data:res.data, ratio:res.ratio});
+});
+
+/* ---------- Datum en tekst ---------- */
+$('bDatum').addEventListener('click',()=>{
+  const d=new Date(), z=n=>String(n).padStart(2,'0');
+  klaarOmTePlaatsen({soort:'txt', data:`${z(d.getDate())}-${z(d.getMonth()+1)}-${d.getFullYear()}`});
+});
+$('bTekst').addEventListener('click',()=>{ $('tekstIn').value=''; $('dlgTekst').showModal(); });
+$('bTekstAnnuleer').addEventListener('click',()=>$('dlgTekst').close());
+$('bTekstOk').addEventListener('click',()=>{ const t=$('tekstIn').value.trim(); if(!t) return; $('dlgTekst').close(); klaarOmTePlaatsen({soort:'txt', data:t}); });
+$('tekstIn').addEventListener('keydown',e=>{ if(e.key==='Enter') $('bTekstOk').click(); });
+
+/* ---------- Opslaan ---------- */
+$('bOpslaan').addEventListener('click', async ()=>{
+  if(!items.length){ meld('Je hebt nog niets op het document gezet.'); return; }
+  $('bOpslaan').disabled=true; tip('Bezig met opslaan...');
+  try{
+    const {PDFDocument, StandardFonts, rgb, degrees}=PDFLib;
+    const pdf=await PDFDocument.load(bron, {ignoreEncryption:true});
+    const font=await pdf.embedFont(StandardFonts.Helvetica);
+    const paginas=pdf.getPages(); const cache={};
+    for(const it of items){
+      const p=paginas[it.pagina]; const box=p.getCropBox(); const rot=(p.getRotation().angle%360+360)%360;
+      // zichtbare breedte/hoogte (na rotatie)
+      const W = rot%180 ? box.height : box.width, H = rot%180 ? box.width : box.height;
+      // positie in zichtbare coördinaten (oorsprong linksonder)
+      const vx=it.x*W, vbreed = it.soort==='img' ? it.b*W : 0, vhoog = it.soort==='img' ? it.h*H : it.grootte*W;
+      const vy=H - it.y*H - vhoog - (it.soort==='txt'? 2*W/ (it.el.parentElement.clientWidth||W) : 0);
+      // omrekenen naar paginacoördinaten
+      let x,y;
+      if(rot===0){ x=box.x+vx; y=box.y+vy; }
+      else if(rot===90){ x=box.x+box.width-vy; y=box.y+vx; }
+      else if(rot===180){ x=box.x+box.width-vx; y=box.y+box.height-vy; }
+      else { x=box.x+vy; y=box.y+box.height-vx; }
+      const draai=degrees(rot);
+      if(it.soort==='img'){
+        const png = cache[it.data] || (cache[it.data]=await pdf.embedPng(it.data));
+        p.drawImage(png,{x,y,width:vbreed,height:vhoog,rotate:draai});
+      } else {
+        p.drawText(it.data,{x,y:y+vhoog*0.2,size:vhoog,font,color:rgb(0,0,0),rotate:draai});
+      }
+    }
+    const bytes=await pdf.save();
+    const blob=new Blob([bytes],{type:'application/pdf'}); const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download=naamBestand+' - ondertekend.pdf'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    tip('Klaar. De getekende PDF staat in je map Downloads.'); meld('Opgeslagen als "'+naamBestand+' - ondertekend.pdf"');
+  }catch(err){ console.error(err); meld('Opslaan lukte niet. Probeer het opnieuw of kies een ander document.'); tip(''); }
+  $('bOpslaan').disabled=false;
+});
+}
+</script>
+</body>
+</html>
