@@ -219,9 +219,9 @@ function plaats(e, div){
   if(!wacht || e.target.closest('.item')) return;
   const r=div.getBoundingClientRect();
   const it={...wacht, pagina:+div.dataset.n};
-  const bPx = it.soort==='img' ? Math.min(r.width*0.3, 220) : null;
+  const bPx = it.soort==='img' ? Math.min(r.width*0.2, 150) : null;
   if(it.soort==='img'){ it.b=bPx/r.width; it.h=(bPx/it.ratio)/r.height; }
-  else { it.grootte=0.018; } // tekstgrootte als fractie van paginabreedte
+  else { it.grootte=0.015; } // tekstgrootte als fractie van paginabreedte
   it.x=(e.clientX-r.left)/r.width - (it.soort==='img'? it.b/2 : 0);
   it.y=(e.clientY-r.top)/r.height - (it.soort==='img'? it.h/2 : 0.01);
   it.x=Math.max(0,Math.min(it.x,0.98)); it.y=Math.max(0,Math.min(it.y,0.98));
@@ -331,7 +331,8 @@ $('bDatum').addEventListener('click',()=>{
 $('bTekst').addEventListener('click',()=>{ $('tekstIn').value=''; $('dlgTekst').showModal(); });
 $('bTekstAnnuleer').addEventListener('click',()=>$('dlgTekst').close());
 $('bTekstOk').addEventListener('click',()=>{ const t=$('tekstIn').value.trim(); if(!t) return; $('dlgTekst').close(); klaarOmTePlaatsen({soort:'txt', data:t}); });
-$('tekstIn').addEventListener('keydown',e=>{ if(e.key==='Enter') $('bTekstOk').click(); });
+$('tekstIn').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('bTekstOk').click(); } });
+$('naam').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('bGebruik').click(); } });
 
 /* ---------- Opslaan ---------- */
 $('bOpslaan').addEventListener('click', async ()=>{
