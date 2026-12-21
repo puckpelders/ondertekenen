@@ -5,57 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Document ondertekenen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Open+Sans:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{--groen:#0B3B3B;--blauw:#189B8B;--turq:#1DB8AB;--mint:#DDEDEA;--ink:#222;--bg:#f4f8f7;--rand:#c9dcd8}
+:root{--navy:#223D4E;--mint:#AED8C6;--zacht:#CDEFE0;--honing:#FFE6B0;--bg:#EEF6F2;--ink:#223D4E;--lijn:rgba(34,61,78,.4)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Calibri,Carlito,"Segoe UI",Arial,sans-serif}
-header{background:#fff;border-bottom:3px solid var(--turq);padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-header img{height:34px;width:auto}
-header h1{margin:0;font-size:22px;color:var(--groen);font-weight:700}
-main{max-width:980px;margin:0 auto;padding:20px 16px 120px}
-button,.knop{font:inherit;font-size:17px;border:0;border-radius:8px;padding:12px 20px;min-height:48px;cursor:pointer;background:var(--groen);color:#fff}
-button.licht{background:#fff;color:var(--groen);border:2px solid var(--groen)}
+body{margin:0;background:var(--bg) radial-gradient(rgba(34,61,78,.13) 1.2px,transparent 1.3px);background-size:22px 22px;color:var(--ink);font:16px/1.6 "Open Sans",Arial,sans-serif}
+h1,h2,button,.drop strong{font-family:Poppins,Arial,sans-serif;font-weight:600}
+header{background:var(--navy);color:#fff;padding:36px 20px 40px;text-align:center}
+header h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.15}
+header p{margin:6px 0 0;font-family:Caveat,cursive;font-weight:600;font-size:28px;color:var(--honing);transform:rotate(-2deg)}
+main{max-width:980px;margin:0 auto;padding:32px 16px 120px}
+button{font-size:16px;border:1px solid var(--navy);border-radius:10px;padding:12px 20px;min-height:48px;cursor:pointer;background:var(--navy);color:#fff}
+button.licht{background:#fff;color:var(--navy)}
+button.warm{background:var(--honing);color:var(--navy)}
 button:disabled{opacity:.45;cursor:default}
-button:focus-visible,.drop:focus-within{outline:3px solid var(--turq);outline-offset:2px}
-.drop{display:block;background:#fff;border:2px dashed var(--blauw);border-radius:12px;padding:48px 20px;text-align:center;cursor:pointer}
+button:focus-visible,.drop:focus-within{outline:3px solid var(--mint);outline-offset:2px}
+.venster{background:#fff;border:1px solid var(--lijn);border-radius:16px;overflow:hidden}
+.vbalk{position:relative;display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--lijn);background:#fff}
+.vbalk i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.vbalk i:nth-child(1){background:#FF5F57}.vbalk i:nth-child(2){background:#FEBC2E}.vbalk i:nth-child(3){background:#28C840}
+.vbalk span{position:absolute;left:50%;transform:translateX(-50%);font-size:14px;color:var(--navy);white-space:nowrap;max-width:65%;overflow:hidden;text-overflow:ellipsis}
+.drop{display:block;margin:24px;background:var(--zacht);border:2px dashed var(--navy);border-radius:14px;padding:48px 20px;text-align:center;cursor:pointer}
 .drop.over{background:var(--mint)}
-.drop strong{display:block;font-size:24px;color:var(--groen);margin-bottom:6px}
+.drop strong{display:block;font-size:24px;margin-bottom:6px}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
-.stappen{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.stappen li{background:#fff;border-radius:10px;padding:14px 16px}
-.stappen b{color:var(--blauw);margin-right:6px}
-.veilig{margin-top:18px;color:#4b5d5b;font-size:15px}
-.balk{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.balk .tip{flex:1 1 220px;color:var(--groen);font-size:15px}
-.pagina{position:relative;margin:0 auto 18px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.15);touch-action:pan-y}
+.stappen{list-style:none;padding:0;margin:0 24px 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.stappen li{background:var(--bg);border-radius:12px;padding:14px 16px}
+.stappen b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-family:Poppins,sans-serif;font-size:14px;margin-right:8px}
+.veilig{margin:16px 24px 24px;font-size:15px}
+.veilig mark{background:#FFEDB0;padding:1px 2px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:inherit}
+.balk{position:sticky;top:0;z-index:20;background:#fff;border:1px solid var(--lijn);border-radius:16px;padding:12px;margin-bottom:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.balk .tip{flex:1 1 220px;font-size:15px}
+.pagina{position:relative;margin:0 auto 18px;background:#fff;border:1px solid var(--lijn);border-radius:4px;touch-action:pan-y}
 .pagina canvas{display:block;width:100%;height:auto}
-.pagina.plaatsen{cursor:crosshair;outline:3px solid var(--turq)}
-.item{position:absolute;border:1.5px dashed var(--blauw);touch-action:none;cursor:move;user-select:none}
+.pagina.plaatsen{cursor:crosshair;outline:3px solid var(--honing);outline-offset:3px}
+.item{position:absolute;border:1.5px dashed var(--navy);touch-action:none;cursor:move;user-select:none}
 .item img{width:100%;height:100%;display:block;pointer-events:none}
 .item .txt{white-space:nowrap;color:#000;line-height:1;pointer-events:none;font-family:Helvetica,Arial,sans-serif}
-.item .weg,.item .maat{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--groen);color:#fff;font-size:18px;line-height:30px;text-align:center;padding:0;min-height:0}
-.item .weg{top:-15px;right:-15px;background:#E50057}
-.item .maat{bottom:-15px;right:-15px;cursor:nwse-resize;touch-action:none}
+.item .weg,.item .maat{position:absolute;width:30px;height:30px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:18px;line-height:30px;text-align:center;padding:0;min-height:0}
+.item .weg{top:-15px;right:-15px}
+.item .maat{bottom:-15px;right:-15px;cursor:nwse-resize;touch-action:none;background:var(--honing);color:var(--navy)}
 .dicht{display:none!important}
-dialog{border:0;border-radius:14px;padding:20px;width:min(560px,94vw)}
-dialog::backdrop{background:rgba(11,59,59,.55)}
-dialog h2{margin:0 0 10px;color:var(--groen);font-size:22px}
-#vlak{width:100%;height:200px;background:#fff;border:2px solid var(--rand);border-radius:8px;touch-action:none;display:block}
+dialog{border:1px solid var(--lijn);border-radius:16px;padding:0;width:min(560px,94vw);color:var(--ink)}
+dialog .in{padding:20px}
+dialog::backdrop{background:rgba(34,61,78,.55)}
+dialog h2{margin:0 0 10px;font-size:22px}
+#vlak{width:100%;height:200px;background:#fff;border:1px solid var(--lijn);border-radius:10px;touch-action:none;display:block;background-image:linear-gradient(transparent 150px,var(--mint) 150px,var(--mint) 152px,transparent 152px)}
 .rij{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;justify-content:flex-end}
 .tabs{display:flex;gap:8px;margin-bottom:10px}
 .tabs button{padding:8px 14px;min-height:40px}
-input[type=text]{font:inherit;font-size:17px;width:100%;padding:12px;border:2px solid var(--rand);border-radius:8px}
+input[type=text]{font:inherit;font-size:16px;width:100%;padding:12px;border:1px solid var(--lijn);border-radius:10px;color:var(--ink)}
 #getypt{font-family:"Segoe Script","Bradley Hand","Brush Script MT",cursive;font-size:40px;min-height:70px;color:#000;padding:8px 4px;overflow:hidden;white-space:nowrap}
-.melding{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--groen);color:#fff;padding:12px 18px;border-radius:10px;z-index:50;max-width:92vw}
+.melding{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;z-index:50;max-width:92vw}
+@media(max-width:600px){.drop{margin:16px;padding:36px 16px}.stappen,.veilig{margin-inline:16px}}
 </style>
 </head>
 <body>
 <header>
-  <img src="logo.png" alt="Gespreksvoering Sociaal Domein">
   <h1>Document ondertekenen</h1>
+  <p>zonder printen en scannen</p>
 </header>
 <main>
-  <section id="start">
+  <section id="start" class="venster">
+    <div class="vbalk"><i></i><i></i><i></i><span>ondertekenen</span></div>
     <label class="drop" id="drop">
       <strong>Kies je PDF</strong>
       Klik hier of sleep het bestand in dit vak
@@ -66,7 +79,7 @@ input[type=text]{font:inherit;font-size:17px;width:100%;padding:12px;border:2px 
       <li><b>2</b>Zet je handtekening met je muis of vinger, en tik waar hij moet komen</li>
       <li><b>3</b>Klik op Opslaan: je krijgt de getekende PDF terug</li>
     </ol>
-    <p class="veilig">Je document blijft op je eigen computer. Er wordt niets verstuurd of bewaard.</p>
+    <p class="veilig"><mark>Je document blijft op je eigen computer.</mark> Er wordt niets verstuurd of bewaard.</p>
   </section>
 
   <section id="werk" class="dicht">
@@ -74,7 +87,7 @@ input[type=text]{font:inherit;font-size:17px;width:100%;padding:12px;border:2px 
       <button id="bTeken">Handtekening</button>
       <button id="bDatum" class="licht">Datum</button>
       <button id="bTekst" class="licht">Tekst</button>
-      <button id="bOpslaan">Opslaan als PDF</button>
+      <button id="bOpslaan" class="warm">Opslaan als PDF</button>
       <button id="bNieuw" class="licht">Ander document</button>
       <span class="tip" id="tip">Klik op Handtekening om te beginnen.</span>
     </div>
@@ -83,6 +96,8 @@ input[type=text]{font:inherit;font-size:17px;width:100%;padding:12px;border:2px 
 </main>
 
 <dialog id="dlg">
+  <div class="vbalk"><i></i><i></i><i></i><span>handtekening</span></div>
+  <div class="in">
   <h2>Je handtekening</h2>
   <div class="tabs">
     <button id="tTeken">Tekenen</button>
@@ -100,14 +115,18 @@ input[type=text]{font:inherit;font-size:17px;width:100%;padding:12px;border:2px 
     <button id="bAnnuleer" class="licht">Annuleren</button>
     <button id="bGebruik">Gebruiken</button>
   </div>
+  </div>
 </dialog>
 
 <dialog id="dlgTekst">
+  <div class="vbalk"><i></i><i></i><i></i><span>tekst</span></div>
+  <div class="in">
   <h2>Tekst toevoegen</h2>
   <input type="text" id="tekstIn" placeholder="Bijvoorbeeld je naam of plaats">
   <div class="rij">
     <button id="bTekstAnnuleer" class="licht">Annuleren</button>
     <button id="bTekstOk">Toevoegen</button>
+  </div>
   </div>
 </dialog>
 
