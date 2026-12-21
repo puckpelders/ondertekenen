@@ -28,14 +28,19 @@ button:focus-visible,.drop:focus-within{outline:3px solid var(--mint);outline-of
 .vbalk i{width:11px;height:11px;border-radius:50%;display:inline-block}
 .vbalk i:nth-child(1){background:#FF5F57}.vbalk i:nth-child(2){background:#FEBC2E}.vbalk i:nth-child(3){background:#28C840}
 .vbalk span{position:absolute;left:50%;transform:translateX(-50%);font-size:14px;color:var(--navy);white-space:nowrap;max-width:65%;overflow:hidden;text-overflow:ellipsis}
-.drop{display:block;margin:24px;background:var(--zacht);border:2px dashed var(--navy);border-radius:14px;padding:48px 20px;text-align:center;cursor:pointer}
+.drop{display:block;margin:28px 28px 12px;background:var(--zacht);border:2px dashed var(--navy);border-radius:14px;padding:48px 20px;text-align:center;cursor:pointer}
 .drop.over{background:var(--mint)}
 .drop strong{display:block;font-size:24px;margin-bottom:6px}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
-.stappen{list-style:none;padding:0;margin:0 24px 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.stappen li{background:var(--bg);border-radius:12px;padding:14px 16px}
-.stappen b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-family:Poppins,sans-serif;font-size:14px;margin-right:8px}
-.veilig{margin:16px 24px 24px;font-size:15px}
+.reis{list-style:none;margin:8px 24px 0;padding:28px 0 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative;counter-reset:s}
+.reis:before{content:"";position:absolute;top:47px;left:16.6%;right:16.6%;border-top:3px dotted var(--navy)}
+.reis li{position:relative;text-align:center;padding:0 8px}
+.reis li:before{counter-increment:s;content:counter(s);position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;margin:0 auto 14px;border-radius:50%;background:#fff;border:3px solid var(--navy);font:600 16px/1 Poppins,sans-serif;color:var(--navy)}
+.reis li:first-child:before{background:var(--honing);box-shadow:0 0 0 6px rgba(255,230,176,.6)}
+.reis b{display:block;font:600 17px/1.4 Poppins,sans-serif;margin-bottom:4px}
+.reis span{display:block;font-size:15px;max-width:30ch;margin:0 auto}
+@media(max-width:700px){.reis{grid-template-columns:1fr;gap:26px;padding:16px 0 0 56px;margin-inline:16px}.reis:before{top:24px;bottom:72px;left:19px;right:auto;border-top:0;border-left:3px dotted var(--navy)}.reis li{text-align:left;padding:0}.reis li:before{position:absolute;left:-56px;top:-6px;margin:0}.reis span{margin:0}}
+.veilig{margin:32px 24px 28px;font-size:15px;text-align:center}
 .veilig mark{background:#FFEDB0;padding:1px 2px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:inherit}
 .balk{background:#fff;border:1px solid var(--lijn);border-radius:16px;margin-bottom:18px;z-index:20}
 @media(min-width:760px){.balk{position:sticky;top:12px}}
@@ -71,7 +76,7 @@ dialog h2{margin:0 0 10px;font-size:22px}
 input[type=text]{font:inherit;font-size:16px;width:100%;padding:12px;border:1px solid var(--lijn);border-radius:10px;color:var(--ink)}
 #getypt{font-family:"Segoe Script","Bradley Hand","Brush Script MT",cursive;font-size:40px;min-height:70px;color:#000;padding:8px 4px;overflow:hidden;white-space:nowrap}
 .melding{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;z-index:50;max-width:92vw}
-@media(max-width:600px){.drop{margin:16px;padding:36px 16px}.stappen,.veilig{margin-inline:16px}}
+@media(max-width:600px){.drop{margin:16px;padding:36px 16px}.veilig{margin-inline:16px;text-align:left}}
 </style>
 </head>
 <body>
@@ -86,10 +91,10 @@ input[type=text]{font:inherit;font-size:16px;width:100%;padding:12px;border:1px 
       Klik hier of sleep het bestand in dit vak
       <input type="file" id="bestand" accept="application/pdf,.pdf">
     </label>
-    <ol class="stappen">
-      <li><b>1</b>Kies de PDF die je wilt tekenen</li>
-      <li><b>2</b>Zet je handtekening met je muis of vinger, en tik waar hij moet komen</li>
-      <li><b>3</b>Klik op Opslaan: je krijgt de getekende PDF terug</li>
+    <ol class="reis">
+      <li><b>Kies je PDF</b><span>Kies het document dat je wilt ondertekenen of invullen.</span></li>
+      <li><b>Zet je handtekening</b><span>En eventueel andere gegevens, op de plek waar ze moeten komen.</span></li>
+      <li><b>Sla het op</b><span>Klik op Opslaan en je krijgt de getekende PDF terug.</span></li>
     </ol>
     <p class="veilig"><mark>Je document blijft op je eigen computer.</mark> Er wordt niets verstuurd of bewaard.</p>
   </section>
