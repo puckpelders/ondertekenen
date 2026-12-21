@@ -35,8 +35,19 @@ button:focus-visible,.drop:focus-within{outline:3px solid var(--mint);outline-of
 .stappen b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-family:Poppins,sans-serif;font-size:14px;margin-right:8px}
 .veilig{margin:16px 24px 24px;font-size:15px}
 .veilig mark{background:#FFEDB0;padding:1px 2px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:inherit}
-.balk{position:sticky;top:0;z-index:20;background:#fff;border:1px solid var(--lijn);border-radius:16px;padding:12px;margin-bottom:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.balk .tip{flex:1 1 220px;font-size:15px}
+.balk{background:#fff;border:1px solid var(--lijn);border-radius:16px;margin-bottom:18px;z-index:20}
+@media(min-width:760px){.balk{position:sticky;top:12px}}
+.balk .stappen2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;padding:16px 18px}
+.balk .groep{display:flex;flex-direction:column;gap:8px}
+.balk .kop{font-family:Poppins,sans-serif;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.balk .kop b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px}
+.balk .knoppen{display:flex;gap:8px;flex-wrap:wrap}
+.balk .voet{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;border-top:1px solid var(--lijn);padding:10px 18px;background:var(--bg);border-radius:0 0 16px 16px}
+.balk .tip{font-size:15px;margin:0}
+.balk .let{margin:0 18px 14px;font-size:15px}
+.balk .let mark{background:#FFEDB0;padding:1px 2px;border-radius:3px;color:inherit}
+button.link{background:none;border:0;color:var(--navy);text-decoration:underline;font-family:"Open Sans",sans-serif;font-weight:400;font-size:15px;padding:6px 0;min-height:0}
+@media(max-width:600px){.balk .stappen2{grid-template-columns:1fr}}
 .pagina{position:relative;margin:0 auto 18px;background:#fff;border:1px solid var(--lijn);border-radius:4px;touch-action:pan-y}
 .pagina canvas{display:block;width:100%;height:auto}
 .pagina.plaatsen{cursor:crosshair;outline:3px solid var(--honing);outline-offset:3px}
@@ -84,12 +95,25 @@ input[type=text]{font:inherit;font-size:16px;width:100%;padding:12px;border:1px 
 
   <section id="werk" class="dicht">
     <div class="balk">
-      <button id="bTeken">Handtekening</button>
-      <button id="bDatum" class="licht">Datum</button>
-      <button id="bTekst" class="licht">Tekst</button>
-      <button id="bOpslaan" class="warm">Opslaan als PDF</button>
-      <button id="bNieuw" class="licht">Ander document</button>
-      <span class="tip" id="tip">Klik op Handtekening om te beginnen.</span>
+      <div class="stappen2">
+        <div class="groep">
+          <span class="kop"><b>1</b>Zet het op het document</span>
+          <div class="knoppen">
+            <button id="bTeken">Handtekening</button>
+            <button id="bDatum" class="licht">Datum</button>
+            <button id="bTekst" class="licht">Tekst</button>
+          </div>
+        </div>
+        <div class="groep">
+          <span class="kop"><b>2</b>Sla het op</span>
+          <div class="knoppen"><button id="bOpslaan" class="warm">Opslaan als PDF</button></div>
+        </div>
+      </div>
+      <p class="let"><mark>Dit document wordt nergens bewaard.</mark> Sla het dus op voordat je deze pagina sluit, anders ben je je handtekening kwijt.</p>
+      <div class="voet">
+        <p class="tip" id="tip">Klik op Handtekening om te beginnen.</p>
+        <button id="bNieuw" class="link">Ander document kiezen</button>
+      </div>
     </div>
     <div id="paginas"></div>
   </section>
@@ -139,7 +163,8 @@ input[type=text]{font:inherit;font-size:16px;width:100%;padding:12px;border:1px 
 const $ = id => document.getElementById(id);
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-let bron = null, naamBestand = 'document', items = [], wacht = null, handtekening = null;
+let bron = null, naamBestand = 'document', items = [], wacht = null, handtekening = null, bewaard = true;
+window.addEventListener('beforeunload', e=>{ if(items.length && !bewaard){ e.preventDefault(); e.returnValue=''; } });
 // item: {pagina, x, y, b, h (fracties van de pagina), soort:'img'|'txt', data, el}
 
 function meld(t){ const m=$('melding'); m.textContent=t; m.classList.remove('dicht'); clearTimeout(meld.t); meld.t=setTimeout(()=>m.classList.add('dicht'),4000); }
@@ -181,7 +206,7 @@ const drop=$('drop');
 ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop', e=>open(e.dataTransfer.files[0]));
 
-function nieuw(){ bron=null; items=[]; $('paginas').innerHTML=''; $('bestand').value=''; $('werk').classList.add('dicht'); $('start').classList.remove('dicht'); }
+function nieuw(){ if(items.length && !bewaard && !window.confirm('Je hebt dit document nog niet opgeslagen. Toch een ander document kiezen?')) return; bron=null; items=[]; $('paginas').innerHTML=''; $('bestand').value=''; $('werk').classList.add('dicht'); $('start').classList.remove('dicht'); }
 $('bNieuw').addEventListener('click', nieuw);
 
 /* ---------- Plaatsen op de pagina ---------- */
@@ -202,7 +227,7 @@ function plaats(e, div){
   it.x=Math.max(0,Math.min(it.x,0.98)); it.y=Math.max(0,Math.min(it.y,0.98));
   wacht=null;
   document.querySelectorAll('.pagina').forEach(p=>p.classList.remove('plaatsen'));
-  items.push(it); teken(it, div);
+  items.push(it); bewaard=false; teken(it, div);
   tip('Sleep om te verplaatsen, het rondje rechtsonder maakt groter of kleiner. Klaar? Klik op Opslaan.');
 }
 function teken(it, div){
@@ -342,7 +367,7 @@ $('bOpslaan').addEventListener('click', async ()=>{
     const blob=new Blob([bytes],{type:'application/pdf'}); const url=URL.createObjectURL(blob);
     const a=document.createElement('a'); a.href=url; a.download=naamBestand+' - ondertekend.pdf'; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),60000);
-    tip('Klaar. De getekende PDF staat in je map Downloads.'); meld('Opgeslagen als "'+naamBestand+' - ondertekend.pdf"');
+    bewaard=true; tip('Klaar. De getekende PDF staat in je map Downloads.'); meld('Opgeslagen als "'+naamBestand+' - ondertekend.pdf"');
   }catch(err){ console.error(err); meld('Opslaan lukte niet. Probeer het opnieuw of kies een ander document.'); tip(''); }
   $('bOpslaan').disabled=false;
 });
